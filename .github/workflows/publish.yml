@@ -43,7 +43,7 @@ jobs:
         node-version: '24'
 
     - name: Build no-jquery package
-      run: node build/make-nojquery
+      run: npm run make-nojquery
 
     - name: Set package versions
       run: node build/replace-meta "${{ github.run_number }}" "${{ github.ref }}" "${{ github.repository }}"

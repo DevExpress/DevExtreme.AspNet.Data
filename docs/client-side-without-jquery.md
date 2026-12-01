@@ -6,6 +6,8 @@ We provide an [individual npm package](https://www.npmjs.com/package/devextreme-
 
     npm install devextreme-aspnet-data-nojquery
 
+The package requires [DevExtreme](https://js.devexpress.com/) 18.1 or later (a peer dependency).
+
 ## API Reference and Usage
 
 The API consists of a single method, `createStore`, which is described [here](client-side-with-jquery.md#api-reference). The following example shows how to use this method in an Angular app to create a store for the **DataGrid** widget. Note that the widget requires the [devextreme-angular](https://github.com/DevExpress/devextreme-angular#add-to-existing-app) package in addition.

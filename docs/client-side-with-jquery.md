@@ -2,7 +2,14 @@
 
 ## Installation
 
-The `dx.aspnet.data.js` script is the client-side part. You can install it in one of the following ways.
+The `dx.aspnet.data.js` script is the client-side part. It requires:
+
+* [jQuery](https://jquery.com/) 1.10 or later, the full build. The slim builds don't include `jQuery.ajax`, and the 4.x slim build doesn't include `jQuery.Deferred` either.
+* [DevExtreme](https://js.devexpress.com/) 18.1 or later.
+
+The npm package declares both as peer dependencies.
+
+You can install the script in one of the following ways.
 
 * Use [npm](https://www.npmjs.com/package/devextreme-aspnet-data).
 
@@ -18,42 +25,16 @@ The `dx.aspnet.data.js` script is the client-side part. You can install it in on
         <script src="/node_modules/devextreme-aspnet-data/js/dx.aspnet.data.js"></script>
         ```
 
-* Use [unpkg](https://unpkg.com/).
+* Use [jsDelivr](https://www.jsdelivr.com/).
 
     Link the `dx.aspnet.data.js` script on your page in the following way:
 
     ```html
-    <script src="https://unpkg.com/devextreme-aspnet-data/js/dx.aspnet.data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/devextreme-aspnet-data/js/dx.aspnet.data.js"></script>
     ```
 
-* Use [bower](https://libraries.io/bower/devextreme-aspnet-data).
-
-    **NOTE: Since Bower is deprecated we do not recommend you use this approach.**
-
-    1. Run the following command in the command line:
-
-        ```
-        bower install devextreme-aspnet-data
-        ```
-
-        ... or add `devextreme-aspnet-data` to the *bower.json* file's `dependencies` section.
-
-        ```
-        "dependencies": {
-            ...
-            "devextreme-aspnet-data": "^2"
-        }
-        ```
-
-    2. Link the `dx.aspnet.data.js` script on your page:
-
-        ```html
-        <script src="/bower_components/devextreme-aspnet-data/js/dx.aspnet.data.js"></script>
-        ```
-
 #### See Also
-- [Install DevExtreme Using npm](https://js.devexpress.com/Documentation/Guide/Getting_Started/Installation/npm_Package/)
-- [Install DevExtreme Using Bower](https://js.devexpress.com/Documentation/Guide/Getting_Started/Installation/Bower_Package/)
+- [Install DevExtreme Using npm](https://js.devexpress.com/jQuery/Documentation/Guide/Common/Distribution_Channels/#npm)
 
 ## API Reference
 

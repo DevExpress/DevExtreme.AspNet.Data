@@ -31,7 +31,8 @@ const nojqueryPackageJSON = { };
 [ "name", "title", "version", "description", "homepage", "license", "author", "repository", "dependencies", "peerDependencies" ]
     .forEach(i => nojqueryPackageJSON[i] = originalPackageJSON[i]);
 nojqueryPackageJSON.name += "-nojquery";
-fs.writeFileSync(path.join(outputPath, "package.json"), JSON.stringify(nojqueryPackageJSON, null, "  "));
+nojqueryPackageJSON.peerDependencies = { devextreme: originalPackageJSON.peerDependencies.devextreme };
+fs.writeFileSync(path.join(outputPath, "package.json"), JSON.stringify(nojqueryPackageJSON, null, "  ") + "\n");
 
 fs.writeFileSync(
     path.join(outputPath, "index.js"),
