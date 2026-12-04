@@ -32,6 +32,8 @@ jobs:
     env:
       DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
       BUILD_CONFIGURATION: Release
+      # packing needs no deps: keep pnpm run from installing them first
+      PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: "false"
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -42,16 +44,24 @@ jobs:
       with:
         node-version: '24'
 
-    - name: Build no-jquery package
-      run: npm run make-nojquery
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - name: Build npm packages
+      run: |
+        pnpm run make-package
+        pnpm run make-nojquery
 
     - name: Set package versions
       run: node build/replace-meta "${{ github.run_number }}" "${{ github.ref }}" "${{ github.repository }}"
 
+    # pnpm pack replaces the catalog: versions
     - name: Pack npm packages
       run: |
-        npm pack
-        npm pack ./js-nojquery
+        package_aspnet_data_tgz="$(pnpm --filter devextreme-aspnet-data pack --json | jq -er 'if type=="array" then .[0].filename else .filename end')"
+        package_aspnet_data_nojquery_tgz="$(pnpm --filter devextreme-aspnet-data-nojquery pack --json | jq -er 'if type=="array" then .[0].filename else .filename end')"
+
+        echo "PACKAGE_ASPNET_DATA_TGZ=$(realpath "$package_aspnet_data_tgz")" >> "$GITHUB_ENV"
+        echo "PACKAGE_ASPNET_DATA_NOJQUERY_TGZ=$(realpath "$package_aspnet_data_nojquery_tgz")" >> "$GITHUB_ENV"
 
     - name: Prepare NuGet deps
       uses: ./.github/actions/prepare-nuget-deps
@@ -67,11 +77,19 @@ jobs:
       shell: bash
       run: rm -f net/DevExtreme.AspNet.Data/release.snk
 
-    - name: Upload npm packages as artifacts
+    - name: Upload devextreme-aspnet-data package
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
-        name: npm-packages
-        path: devextreme-aspnet-data-*.tgz
+        name: package-aspnet-data
+        path: ${{ env.PACKAGE_ASPNET_DATA_TGZ }}
+        retention-days: 7
+        if-no-files-found: error
+
+    - name: Upload devextreme-aspnet-data-nojquery package
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: package-aspnet-data-nojquery
+        path: ${{ env.PACKAGE_ASPNET_DATA_NOJQUERY_TGZ }}
         retention-days: 7
         if-no-files-found: error
 
@@ -93,16 +111,36 @@ jobs:
       id-token: write
 
     steps:
+    # for packageManager (pnpm version) only
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
+
     - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
       with:
         node-version: '24'
         registry-url: 'https://registry.npmjs.org'
 
-    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-      with:
-        name: npm-packages
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-    - name: Publish to npmjs
+    - name: Download devextreme-aspnet-data package
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      with:
+        name: package-aspnet-data
+        path: package-aspnet-data
+
+    - name: Download devextreme-aspnet-data-nojquery package
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      with:
+        name: package-aspnet-data-nojquery
+        path: package-aspnet-data-nojquery
+
+    - name: Publish devextreme-aspnet-data
       run: |
-        npm publish devextreme-aspnet-data-nojquery-*.tgz --provenance --access public ${{ inputs['dry-run'] && '--dry-run' || '' }}
-        npm publish devextreme-aspnet-data-[0-9]*.tgz --provenance --access public ${{ inputs['dry-run'] && '--dry-run' || '' }}
+        package_aspnet_data_tgz=$(ls package-aspnet-data/*.tgz)
+        pnpm publish "$package_aspnet_data_tgz" --provenance --no-git-checks ${{ inputs['dry-run'] && '--dry-run' || '' }}
+
+    - name: Publish devextreme-aspnet-data-nojquery
+      run: |
+        package_aspnet_data_nojquery_tgz=$(ls package-aspnet-data-nojquery/*.tgz)
+        pnpm publish "$package_aspnet_data_nojquery_tgz" --provenance --no-git-checks ${{ inputs['dry-run'] && '--dry-run' || '' }}

@@ -1,0 +1,28 @@
+{
+  "name": "devextreme-aspnet-data-tests",
+  "private": true,
+  "devDependencies": {
+    "@types/jquery": "catalog:tests",
+    "devextreme": "catalog:tests",
+    "devextreme-aspnet-data": "workspace:*",
+    "devextreme-aspnet-data-nojquery": "workspace:*",
+    "devextreme-dist": "catalog:tests",
+    "jquery": "catalog:tests",
+    "karma": "6.4.4",
+    "karma-chrome-launcher": "3.2.0",
+    "karma-coverage": "2.2.1",
+    "karma-qunit": "4.2.3",
+    "qunit": "3.0.0",
+    "typescript": "7.0.2",
+    "webpack": "5.112.2",
+    "webpack-cli": "7.3.1",
+    "xhr-mock": "2.5.1"
+  },
+  "scripts": {
+    "karma": "karma start",
+    "karma-bundled": "webpack && karma start --bundled",
+    "karma-bundled-nojquery": "webpack --env NOJQUERY=true && karma start --bundled",
+    "karma-bundled-nojquery-cjs": "webpack --env NOJQUERY=true --env CJS=true && karma start --bundled",
+    "dts": "tsc --types jquery --strict false check-ts-compilation.ts && tsc --types jquery --strict false check-ts-compilation.nojquery.ts"
+  }
+}

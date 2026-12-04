@@ -1,0 +1,17 @@
+packages:
+  - packages/*
+  - js-test
+
+allowBuilds:
+  core-js: false
+  inferno: false
+
+catalogs:
+  peers:
+    devextreme: ">=18.1.0"
+    jquery: ">=1.10.0"
+  tests:
+    "@types/jquery": 4.0.1
+    devextreme: 26.1.7
+    devextreme-dist: 26.1.7
+    jquery: 4.1.0

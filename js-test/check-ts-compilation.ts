@@ -1,4 +1,4 @@
-import * as AspNetData from '../js/dx.aspnet.data'
+import * as AspNetData from 'devextreme-aspnet-data/js/dx.aspnet.data'
 
 let store = AspNetData.createStore({
     key: 'id',

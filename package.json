@@ -1,44 +1,13 @@
 {
-  "name": "devextreme-aspnet-data",
-  "title": "DevExtreme.AspNet.Data",
-  "version": "99.0.0",
-  "description": "%meta_description%",
-  "homepage": "%meta_project_url%",
-  "license": "MIT",
-  "author": {
-    "name": "%meta_company%"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/DevExpress/DevExtreme.AspNet.Data.git"
-  },
-  "main": "js/dx.aspnet.data.js",
-  "types": "js/dx.aspnet.data.d.ts",
-  "peerDependencies": {
-    "devextreme": ">=18.1.0",
-    "jquery": ">=1.10.0"
-  },
+  "name": "devextreme-aspnet-data-monorepo",
+  "private": true,
+  "packageManager": "pnpm@11.29.0+sha512.d913f9b37cd5fe6780052e809774edabb7bdcf69a6e6d9b8fd3b38bc052fa8a7d891b6c201a38fb504a07ffce2e5e8c262ef54fb8f57db62f22d353a30bc8a96",
   "devDependencies": {
-    "@types/jquery": "4.0.1",
-    "devextreme-dist": "26.1.7",
-    "eslint": "10.16.0",
-    "karma": "6.4.4",
-    "karma-chrome-launcher": "3.2.0",
-    "karma-coverage": "2.2.1",
-    "karma-qunit": "4.2.3",
-    "qunit": "3.0.0",
-    "typescript": "7.0.2",
-    "webpack": "5.112.2",
-    "webpack-cli": "7.3.1",
-    "xhr-mock": "2.5.1"
+    "eslint": "10.16.0"
   },
   "scripts": {
+    "make-package": "node build/make-package",
     "make-nojquery": "node build/make-nojquery",
-    "karma": "cd js-test && karma start",
-    "karma-bundled": "cd js-test && webpack && karma start --bundled",
-    "karma-bundled-nojquery": "cd js-test && webpack --env NOJQUERY=true && karma start --bundled",
-    "karma-bundled-nojquery-cjs": "cd js-test && webpack --env NOJQUERY=true --env CJS=true && karma start --bundled",
-    "dts": "cd js-test && tsc --types jquery --strict false check-ts-compilation.ts && tsc --types jquery --strict false check-ts-compilation.nojquery.ts",
     "eslint": "eslint ."
   }
 }

@@ -5,9 +5,10 @@ obj/
 node_modules/
 net/packages/
 net/DevExtreme.AspNet.Data/release.snk
-/js-nojquery/*
-!/js-nojquery/package.json
-!/js-nojquery/package-lock.json
+/packages/devextreme-aspnet-data/LICENSE
+/packages/devextreme-aspnet-data/README.md
+/packages/devextreme-aspnet-data-nojquery/*
+!/packages/devextreme-aspnet-data-nojquery/package.json
 /js-test/coverage/
 /js-test/test-bundle.js
 /js-test/check-ts-compilation.js
@@ -16,3 +17,5 @@ net/DevExtreme.AspNet.Data/release.snk
 project.lock.json
 *.suo
 *.*proj.user
+.DS_Store
+*.tgz

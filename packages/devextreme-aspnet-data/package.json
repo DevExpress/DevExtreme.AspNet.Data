@@ -1,0 +1,25 @@
+{
+  "name": "devextreme-aspnet-data",
+  "title": "DevExtreme.AspNet.Data",
+  "version": "99.0.0",
+  "description": "%meta_description%",
+  "homepage": "%meta_project_url%",
+  "license": "MIT",
+  "author": {
+    "name": "%meta_company%"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DevExpress/DevExtreme.AspNet.Data.git",
+    "directory": "packages/devextreme-aspnet-data"
+  },
+  "main": "js/dx.aspnet.data.js",
+  "types": "js/dx.aspnet.data.d.ts",
+  "files": [
+    "js/"
+  ],
+  "peerDependencies": {
+    "devextreme": "catalog:peers",
+    "jquery": "catalog:peers"
+  }
+}

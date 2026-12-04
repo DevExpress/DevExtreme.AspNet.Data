@@ -22,21 +22,12 @@ const AJAX_SETTINGS_SURROGATE = `{
         xhrFields?: { [key: string]: any; };
     }`;
 
-const outputPath = path.join(__dirname, "..", "js-nojquery");
-if(!fs.existsSync(outputPath))
-    fs.mkdirSync(outputPath);
-
-const originalPackageJSON = require("../package.json");
-const nojqueryPackageJSON = { };
-[ "name", "title", "version", "description", "homepage", "license", "author", "repository", "dependencies", "peerDependencies" ]
-    .forEach(i => nojqueryPackageJSON[i] = originalPackageJSON[i]);
-nojqueryPackageJSON.name += "-nojquery";
-nojqueryPackageJSON.peerDependencies = { devextreme: originalPackageJSON.peerDependencies.devextreme };
-fs.writeFileSync(path.join(outputPath, "package.json"), JSON.stringify(nojqueryPackageJSON, null, "  ") + "\n");
+const sourcePath = path.join(__dirname, "../packages/devextreme-aspnet-data/js");
+const outputPath = path.join(__dirname, "../packages/devextreme-aspnet-data-nojquery");
 
 fs.writeFileSync(
     path.join(outputPath, "index.js"),
-    fs.readFileSync(path.join(__dirname, "../js/dx.aspnet.data.js"), "utf-8")
+    fs.readFileSync(path.join(sourcePath, "dx.aspnet.data.js"), "utf-8")
         .replace(/\brequire\("jquery"\).Deferred/g, `require("devextreme/core/utils/deferred").Deferred`)
         .replace(/\brequire\("jquery"\).extend/g, `require("devextreme/core/utils/extend").extend`)
         .replace(/DevExpress\.data\.AspNet = [^]+?\)/, `throw "This script should be used with an AMD or CommonJS loader"`)
@@ -45,7 +36,7 @@ fs.writeFileSync(
 
 fs.writeFileSync(
     path.join(outputPath, "index.d.ts"),
-    fs.readFileSync(path.join(__dirname, "../js/dx.aspnet.data.d.ts"), "utf-8")
+    fs.readFileSync(path.join(sourcePath, "dx.aspnet.data.d.ts"), "utf-8")
         .replace("JQueryAjaxSettings", AJAX_SETTINGS_SURROGATE)
         .replace("JQueryXHR", "XMLHttpRequest")
 );
@@ -53,7 +44,7 @@ fs.writeFileSync(
 fs.writeFileSync(
     path.join(__dirname, "../js-test/check-ts-compilation.nojquery.ts"),
     fs.readFileSync(path.join(__dirname, "../js-test/check-ts-compilation.ts"), "utf-8")
-        .replace("../js/dx.aspnet.data", "../js-nojquery/index")
+        .replace("devextreme-aspnet-data/js/dx.aspnet.data", "devextreme-aspnet-data-nojquery")
 );
 
 fs.writeFileSync(path.join(outputPath, "README.md"), README);
