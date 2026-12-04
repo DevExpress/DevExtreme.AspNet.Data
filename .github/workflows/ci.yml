@@ -52,7 +52,10 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Build no-jquery package
-      run: node build/make-nojquery
+      run: npm run make-nojquery
+
+    - name: Check no-jquery package.json is in sync
+      run: git diff --exit-code -- js-nojquery/package.json
 
     - run: npm ci
 
@@ -96,7 +99,7 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-    - run: node build/make-nojquery
+    - run: npm run make-nojquery
     - run: node build/replace-meta "${{ github.run_number }}" "${{ github.ref }}" "${{ github.repository }}"
 
     - run: npm pack
