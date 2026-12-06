@@ -1,0 +1,11 @@
+{
+  "name": "devextreme-aspnet-data-monorepo-sbom",
+  "private": true,
+  "packageManager": "pnpm@11.29.0+sha512.d913f9b37cd5fe6780052e809774edabb7bdcf69a6e6d9b8fd3b38bc052fa8a7d891b6c201a38fb504a07ffce2e5e8c262ef54fb8f57db62f22d353a30bc8a96",
+  "devDependencies": {
+    "@devexpress/sbom-toolkit": "0.19.1"
+  },
+  "scripts": {
+    "make-sbom": "rm -rf dist/ && pnpm dx-make-sbom ../../ dist/ devextreme-aspnet-data,devextreme-aspnet-data-nojquery"
+  }
+}
