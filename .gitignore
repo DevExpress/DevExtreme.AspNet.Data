@@ -10,7 +10,8 @@ net/DevExtreme.AspNet.Data/release.snk
 /packages/devextreme-aspnet-data-nojquery/*
 !/packages/devextreme-aspnet-data-nojquery/package.json
 /js-test/coverage/
-/js-test/test-bundle.js
+/js-test/test-bundle*.js
+/js-test/test-results/
 /js-test/check-ts-compilation.js
 /js-test/check-ts-compilation.nojquery.*
 **/wwwroot/lib/

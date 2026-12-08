@@ -61,10 +61,7 @@ jobs:
       run: pnpm run make-nojquery
 
     - run: pnpm --filter devextreme-aspnet-data-tests run dts
-    - run: pnpm --filter devextreme-aspnet-data-tests run karma
-    - run: pnpm --filter devextreme-aspnet-data-tests run karma-bundled
-    - run: pnpm --filter devextreme-aspnet-data-tests run karma-bundled-nojquery
-    - run: pnpm --filter devextreme-aspnet-data-tests run karma-bundled-nojquery-cjs
+    - run: pnpm --filter devextreme-aspnet-data-tests run test
 
     - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
       with:
