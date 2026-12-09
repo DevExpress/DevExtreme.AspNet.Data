@@ -37,8 +37,8 @@ if(REPO_NAME === MAIN_REPO_NAME && VERSION_MATCH) {
 
 [
     "../net/DevExtreme.AspNet.Data/DevExtreme.AspNet.Data.csproj",
-    "../package.json",
-    "../js-nojquery/package.json"
+    "../packages/devextreme-aspnet-data/package.json",
+    "../packages/devextreme-aspnet-data-nojquery/package.json"
 ].forEach(filePath => {
     const fullFilePath = path.join(__dirname, filePath);
 
@@ -56,8 +56,8 @@ if(REPO_NAME === MAIN_REPO_NAME && VERSION_MATCH) {
 });
 
 [
-    "../js/dx.aspnet.data.js",
-    "../js-nojquery/index.js"
+    "../packages/devextreme-aspnet-data/js/dx.aspnet.data.js",
+    "../packages/devextreme-aspnet-data-nojquery/index.js"
 ].forEach(filePath => {
     const fullFilePath = path.join(__dirname, filePath);
 

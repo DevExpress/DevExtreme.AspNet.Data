@@ -35,11 +35,13 @@ jobs:
     - run: curl -L https://github.com/editorconfig-checker/editorconfig-checker/releases/download/2.3.5/ec-linux-amd64.tar.gz  | tar xzf - -C /opt
     - run: /opt/bin/ec-linux-amd64 -v
 
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
     - name: Install deps
-      run: npm ci
+      run: pnpm install --frozen-lockfile
 
     - name: Lint
-      run: npm run eslint
+      run: pnpm run eslint
 
   test-js:
     runs-on: ubuntu-latest
@@ -51,19 +53,18 @@ jobs:
     - name: Checkout sources
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - run: pnpm install --frozen-lockfile
+
     - name: Build no-jquery package
-      run: npm run make-nojquery
+      run: pnpm run make-nojquery
 
-    - name: Check no-jquery package.json is in sync
-      run: git diff --exit-code -- js-nojquery/package.json
-
-    - run: npm ci
-
-    - run: npm run dts
-    - run: npm run karma
-    - run: npm run karma-bundled
-    - run: npm run karma-bundled-nojquery
-    - run: npm run karma-bundled-nojquery-cjs
+    - run: pnpm --filter devextreme-aspnet-data-tests run dts
+    - run: pnpm --filter devextreme-aspnet-data-tests run karma
+    - run: pnpm --filter devextreme-aspnet-data-tests run karma-bundled
+    - run: pnpm --filter devextreme-aspnet-data-tests run karma-bundled-nojquery
+    - run: pnpm --filter devextreme-aspnet-data-tests run karma-bundled-nojquery-cjs
 
     - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
       with:
@@ -95,15 +96,25 @@ jobs:
     env:
       DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
       BUILD_CONFIGURATION: ${{ (github.repository == 'DevExpress/DevExtreme.AspNet.Data' && github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && 'Release' || 'Debug' }}
+      # packing needs no deps: keep pnpm run from installing them first
+      PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: "false"
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-    - run: npm run make-nojquery
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - run: pnpm run make-package
+    - run: pnpm run make-nojquery
     - run: node build/replace-meta "${{ github.run_number }}" "${{ github.ref }}" "${{ github.repository }}"
 
-    - run: npm pack
-    - run: npm pack ./js-nojquery
+    - name: Pack npm packages
+      run: |
+        package_aspnet_data_tgz="$(pnpm --filter devextreme-aspnet-data pack --json | jq -er 'if type=="array" then .[0].filename else .filename end')"
+        package_aspnet_data_nojquery_tgz="$(pnpm --filter devextreme-aspnet-data-nojquery pack --json | jq -er 'if type=="array" then .[0].filename else .filename end')"
+
+        echo "PACKAGE_ASPNET_DATA_TGZ=$(realpath "$package_aspnet_data_tgz")" >> "$GITHUB_ENV"
+        echo "PACKAGE_ASPNET_DATA_NOJQUERY_TGZ=$(realpath "$package_aspnet_data_nojquery_tgz")" >> "$GITHUB_ENV"
 
     - name: Prepare NuGet deps
       if: env.BUILD_CONFIGURATION == 'Release'
@@ -125,7 +136,8 @@ jobs:
         name: release-packages
         path: |
           net/DevExtreme.AspNet.Data/bin/${{ env.BUILD_CONFIGURATION }}/*.nupkg
-          devextreme-aspnet-data-*.tgz
+          ${{ env.PACKAGE_ASPNET_DATA_TGZ }}
+          ${{ env.PACKAGE_ASPNET_DATA_NOJQUERY_TGZ }}
         retention-days: 14
         if-no-files-found: error
 

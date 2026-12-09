@@ -16,8 +16,11 @@ runs:
       restore-keys: ${{ runner.os }}-nuget-
       path: ~/.nuget/packages
 
+  - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+  # net/Sample's libman.json copies jquery and devextreme-dist from js-test/node_modules
   - shell: bash
-    run: npm ci
+    run: pnpm install --frozen-lockfile
 
   - shell: bash
     run: dotnet build -c Debug net/DevExtreme.AspNet.Data.sln

@@ -28,7 +28,7 @@ For Node projects, you can [install](https://docs.npmjs.com/cli/install) the arc
 npm i /temp/path/devextreme-aspnet-data-99.0.0-ci-NNN.tgz
 ```
 
-Alternatively, you can get the JavaScript file directly [from the master branch](https://raw.githubusercontent.com/DevExpress/DevExtreme.AspNet.Data/master/js/dx.aspnet.data.js) on GitHub.
+Alternatively, you can get the JavaScript file directly [from the master branch](https://raw.githubusercontent.com/DevExpress/DevExtreme.AspNet.Data/master/packages/devextreme-aspnet-data/js/dx.aspnet.data.js) on GitHub.
 
 ## NuGet Package
 
