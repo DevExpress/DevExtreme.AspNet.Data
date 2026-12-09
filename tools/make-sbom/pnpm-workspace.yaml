@@ -1,0 +1,6 @@
+minimumReleaseAgeExclude:
+  - '@devexpress/sbom-toolkit'
+overrides:
+  tar@<8.0.2: ^8.0.2
+  minimatch@<11.0.8: ^11.0.8
+  glob@>=9.0.0 <14.0.6: ^14.0.6

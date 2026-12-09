@@ -28,6 +28,7 @@ jobs:
     environment: nuget
     permissions:
       contents: read
+      packages: write
 
     env:
       DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
@@ -100,6 +101,79 @@ jobs:
         path: net/DevExtreme.AspNet.Data/bin/${{ env.BUILD_CONFIGURATION }}/*.nupkg
         retention-days: 7
         if-no-files-found: error
+
+    # the SBOMs take component metadata from the installed peers; the tests' deps aren't needed
+    - name: Install npm package dependencies
+      run: pnpm install --frozen-lockfile --filter devextreme-aspnet-data --filter devextreme-aspnet-data-nojquery
+
+    - name: Set GitHub Packages auth
+      run: pnpm set //npm.pkg.github.com/:_authToken='${NODE_AUTH_TOKEN}'
+
+    - name: Build SBOMs
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        cd tools/make-sbom
+        pnpm install --frozen-lockfile
+        pnpm dx-make-sbom ../../ dist/ "devextreme-aspnet-data($PACKAGE_ASPNET_DATA_TGZ),devextreme-aspnet-data-nojquery($PACKAGE_ASPNET_DATA_NOJQUERY_TGZ)"
+
+    - name: Validate SBOMs
+      uses: DevExpress/github-actions/validate-sbom@5034a6d5e0fd18fc2826ed20a5140f9c83b8994f
+      with:
+        input-format: json
+        input-files: |
+          tools/make-sbom/dist/devextreme-aspnet-data.cdx.json
+          tools/make-sbom/dist/devextreme-aspnet-data-nojquery.cdx.json
+
+    - name: Publish devextreme-aspnet-data to GitHub Packages
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        package_dir="$RUNNER_TEMP/github-package-aspnet-data"
+        rm -rf "$package_dir"
+        mkdir -p "$package_dir"
+        tar -xzf "$PACKAGE_ASPNET_DATA_TGZ" -C "$package_dir"
+        jq --arg name "@devexpress/devextreme-aspnet-data" --arg registry "https://npm.pkg.github.com" '.name = $name | .publishConfig = ((.publishConfig // {}) + {registry:$registry})' "$package_dir/package/package.json" > "$package_dir/package/package.json.tmp"
+        mv "$package_dir/package/package.json.tmp" "$package_dir/package/package.json"
+        github_package_tgz="$package_dir/github-package.tgz"
+        tar -czf "$github_package_tgz" -C "$package_dir" package
+        pnpm publish "$github_package_tgz" --no-git-checks
+
+    - name: Publish devextreme-aspnet-data-nojquery to GitHub Packages
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        package_dir="$RUNNER_TEMP/github-package-aspnet-data-nojquery"
+        rm -rf "$package_dir"
+        mkdir -p "$package_dir"
+        tar -xzf "$PACKAGE_ASPNET_DATA_NOJQUERY_TGZ" -C "$package_dir"
+        jq --arg name "@devexpress/devextreme-aspnet-data-nojquery" --arg registry "https://npm.pkg.github.com" '.name = $name | .publishConfig = ((.publishConfig // {}) + {registry:$registry})' "$package_dir/package/package.json" > "$package_dir/package/package.json.tmp"
+        mv "$package_dir/package/package.json.tmp" "$package_dir/package/package.json"
+        github_package_tgz="$package_dir/github-package.tgz"
+        tar -czf "$github_package_tgz" -C "$package_dir" package
+        pnpm publish "$github_package_tgz" --no-git-checks
+
+    - name: Publish devextreme-aspnet-data SBOM to GitHub Packages
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        version="$(jq -er .version packages/devextreme-aspnet-data/package.json)"
+        mkdir -p tools/make-sbom/pack/devextreme-aspnet-data
+        cp tools/make-sbom/dist/devextreme-aspnet-data.cdx.json tools/make-sbom/pack/devextreme-aspnet-data
+        jq -n --arg v "$version" '{name:"@devexpress/devextreme-aspnet-data-sbom",version:$v,publishConfig:{registry:"https://npm.pkg.github.com"}}' > tools/make-sbom/pack/devextreme-aspnet-data/package.json
+        cd tools/make-sbom/pack/devextreme-aspnet-data
+        pnpm publish --no-git-checks
+
+    - name: Publish devextreme-aspnet-data-nojquery SBOM to GitHub Packages
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        version="$(jq -er .version packages/devextreme-aspnet-data-nojquery/package.json)"
+        mkdir -p tools/make-sbom/pack/devextreme-aspnet-data-nojquery
+        cp tools/make-sbom/dist/devextreme-aspnet-data-nojquery.cdx.json tools/make-sbom/pack/devextreme-aspnet-data-nojquery
+        jq -n --arg v "$version" '{name:"@devexpress/devextreme-aspnet-data-nojquery-sbom",version:$v,publishConfig:{registry:"https://npm.pkg.github.com"}}' > tools/make-sbom/pack/devextreme-aspnet-data-nojquery/package.json
+        cd tools/make-sbom/pack/devextreme-aspnet-data-nojquery
+        pnpm publish --no-git-checks
 
   publish:
     runs-on: ubuntu-slim

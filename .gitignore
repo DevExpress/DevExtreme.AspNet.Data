@@ -19,3 +19,5 @@ project.lock.json
 *.*proj.user
 .DS_Store
 *.tgz
+/tools/make-sbom/dist/
+/tools/make-sbom/pack/
