@@ -4,11 +4,11 @@
 
 [.NET 10.0](#net-100-projects)
 
-- tfm: `net10.0`: [Assemblies: 7, Package References: 16, References: 1](#net-100-dependencies)
+- tfm: `net10.0`: [Assemblies: 6, Package References: 14, References: 1](#net-100-dependencies)
 
 [.NET 11.0](#net-110-projects)
 
-- tfm: `net11.0`: [Assemblies: 1, Package References: 9 (override version 1)](#net-110-dependencies)
+- tfm: `net11.0`: [Assemblies: 2, Package References: 7 (override version 2)](#net-110-dependencies)
 
 [.NET Framework 4.7.2](#net-framework-472-projects)
 
@@ -26,8 +26,6 @@ TFM: `net10.0`
 - `Microsoft.EntityFrameworkCore.SqlServer`
 - `Microsoft.IdentityModel.Protocols.OpenIdConnect`
 - `Microsoft.NET.Test.Sdk`
-- `Microsoft.Web.LibraryManager.Build`
-- `Newtonsoft.Json`[Deprecated ->](#newtonsoftjson-tfmnet100)
 - `NHibernate`
 - `System.Data.SqlClient`[Deprecated ->](#systemdatasqlclient-tfmnet100)
 - `System.Linq.Dynamic.Core`
@@ -41,17 +39,16 @@ TFM: `net10.0`
 
 TFM: `net11.0`
 
-- `Azure.Identity`
 - `LinqKit.Microsoft.EntityFrameworkCore`
 - `Microsoft.EntityFrameworkCore.SqlServer`
-- `Microsoft.Identity.Client`
-- `Microsoft.IdentityModel.Protocols.OpenIdConnect`
 - `Microsoft.NET.Test.Sdk`
-- `System.Security.Cryptography.Pkcs`
+- `Microsoft.Web.LibraryManager.Build`
+- `Newtonsoft.Json`[Deprecated ->](#newtonsoftjson-tfmnet110)
 - `xunit`
 - `xunit.runner.visualstudio`
 ---
-- `Microsoft.EntityFrameworkCore.SqlServer` VersionOverride=`11.0.0-preview.1.26104.118`[->](#microsoftentityframeworkcoresqlserver-versionoverride1100-preview126104118)
+- `LinqKit.Microsoft.EntityFrameworkCore` VersionOverride=`11.0.2`[->](#linqkitmicrosoftentityframeworkcore-versionoverride1102)
+- `Microsoft.EntityFrameworkCore.SqlServer` VersionOverride=`11.0.0`[->](#microsoftentityframeworkcoresqlserver-versionoverride1100)
 
 ### .NET Framework 4.7.2 Dependencies
 
@@ -80,13 +77,13 @@ TFM: `net10.0`
 - DevExtreme.AspNet.Data.Tests.EFCore10 (`\DevExtreme.AspNet.Data.Tests.EFCore10\DevExtreme.AspNet.Data.Tests.EFCore10.csproj`)
 - DevExtreme.AspNet.Data.Tests.NH (`\DevExtreme.AspNet.Data.Tests.NH\DevExtreme.AspNet.Data.Tests.NH.csproj`)
 - DevExtreme.AspNet.Data.Tests.Xpo (`\DevExtreme.AspNet.Data.Tests.Xpo\DevExtreme.AspNet.Data.Tests.Xpo.csproj`)
-- Sample (`\Sample\Sample.csproj`)
 
 ### .NET 11.0 Projects
 
 TFM: `net11.0`
 
 - DevExtreme.AspNet.Data.Tests.EFCore11 (`\DevExtreme.AspNet.Data.Tests.EFCore11\DevExtreme.AspNet.Data.Tests.EFCore11.csproj`)
+- Sample (`\Sample\Sample.csproj`)
 
 ### .NET Framework 4.7.2 Projects
 
@@ -102,9 +99,6 @@ TFM: `net472`
 
 ### TFM: `net10.0`
 
-#### Microsoft.AspNetCore.App
-- `\Sample\Sample.csproj`
-
 #### Microsoft.NETCore.App
 - `\DevExtreme.AspNet.Data.Tests.Common\DevExtreme.AspNet.Data.Tests.Common.csproj`
 - `\DevExtreme.AspNet.Data.Tests.EFCore10\DevExtreme.AspNet.Data.Tests.EFCore10.csproj`
@@ -112,12 +106,15 @@ TFM: `net472`
 - `\DevExtreme.AspNet.Data.Tests.Xpo\DevExtreme.AspNet.Data.Tests.Xpo.csproj`
 - `\DevExtreme.AspNet.Data.Tests\DevExtreme.AspNet.Data.Tests.csproj`
 - `\DevExtreme.AspNet.Data\DevExtreme.AspNet.Data.csproj`
-- `\Sample\Sample.csproj`
 
 ### TFM: `net11.0`
 
+#### Microsoft.AspNetCore.App
+- `\Sample\Sample.csproj`
+
 #### Microsoft.NETCore.App
 - `\DevExtreme.AspNet.Data.Tests.EFCore11\DevExtreme.AspNet.Data.Tests.EFCore11.csproj`
+- `\Sample\Sample.csproj`
 
 ### TFM: `net472`
 
@@ -132,18 +129,24 @@ TFM: `net472`
 
 ### TFM: `net11.0`
 
-#### `Microsoft.EntityFrameworkCore.SqlServer` VersionOverride=`11.0.0-preview.1.26104.118`
+#### `LinqKit.Microsoft.EntityFrameworkCore` VersionOverride=`11.0.2`
 - `\DevExtreme.AspNet.Data.Tests.EFCore11\DevExtreme.AspNet.Data.Tests.EFCore11.csproj`
+
+#### `Microsoft.EntityFrameworkCore.SqlServer` VersionOverride=`11.0.0`
+- `\DevExtreme.AspNet.Data.Tests.EFCore11\DevExtreme.AspNet.Data.Tests.EFCore11.csproj`
+- `\Sample\Sample.csproj`
 
 ## Projects with deprecated packages ❌
 
 ### TFM: `net10.0`
 
-#### Newtonsoft.Json tfm=`net10.0`
-- `\Sample\Sample.csproj`
-
 #### System.Data.SqlClient tfm=`net10.0`
 - `\DevExtreme.AspNet.Data.Tests.Common\DevExtreme.AspNet.Data.Tests.Common.csproj`
+
+### TFM: `net11.0`
+
+#### Newtonsoft.Json tfm=`net11.0`
+- `\Sample\Sample.csproj`
 
 ### TFM: `net472`
 
