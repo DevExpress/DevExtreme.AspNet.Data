@@ -12,7 +12,7 @@ runs:
 
   - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
     with:
-      key: ${{ runner.os }}-nuget-${{ hashFiles('net/**/*.csproj') }}
+      key: ${{ runner.os }}-nuget-${{ hashFiles('net/**/*.csproj', 'net/Directory.Packages.props') }}
       restore-keys: ${{ runner.os }}-nuget-
       path: ~/.nuget/packages
 
@@ -24,3 +24,19 @@ runs:
 
   - shell: bash
     run: dotnet build -c Debug net/DevExtreme.AspNet.Data.sln
+
+  # Vulnerable packages fail branch pushes; on other events (pull_request, schedule) they're only reported
+  - name: NuGet audit
+    shell: bash
+    working-directory: net
+    run: |
+      vulnerable=$(dotnet list package --vulnerable --include-transitive)
+      echo "$vulnerable"
+      dotnet list package --deprecated --include-transitive
+      if grep -q "has the following vulnerable packages" <<< "$vulnerable"; then
+        if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+          echo "::error::Vulnerable NuGet packages found"
+          exit 1
+        fi
+        echo "::warning::Vulnerable NuGet packages found"
+      fi

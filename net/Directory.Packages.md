@@ -4,11 +4,11 @@
 
 [.NET 10.0](#net-100-projects)
 
-- tfm: `net10.0`: [Assemblies: 7, Package References: 19, References: 1](#net-100-dependencies)
+- tfm: `net10.0`: [Assemblies: 7, Package References: 16, References: 1](#net-100-dependencies)
 
 [.NET 11.0](#net-110-projects)
 
-- tfm: `net11.0`: [Assemblies: 1, Package References: 8 (override version 1)](#net-110-dependencies)
+- tfm: `net11.0`: [Assemblies: 1, Package References: 9 (override version 1)](#net-110-dependencies)
 
 [.NET Framework 4.7.2](#net-framework-472-projects)
 
@@ -20,12 +20,10 @@
 
 TFM: `net10.0`
 
-- `Azure.Identity`
 - `DevExpress.Xpo`
 - `FluentNHibernate`
 - `LinqKit.Microsoft.EntityFrameworkCore`
 - `Microsoft.EntityFrameworkCore.SqlServer`
-- `Microsoft.Identity.Client`
 - `Microsoft.IdentityModel.Protocols.OpenIdConnect`
 - `Microsoft.NET.Test.Sdk`
 - `Microsoft.Web.LibraryManager.Build`
@@ -33,7 +31,6 @@ TFM: `net10.0`
 - `NHibernate`
 - `System.Data.SqlClient`[Deprecated ->](#systemdatasqlclient-tfmnet100)
 - `System.Linq.Dynamic.Core`
-- `System.Security.Cryptography.Xml`
 - `System.Text.Json`
 - `xunit`
 - `xunit.assert`
@@ -50,6 +47,7 @@ TFM: `net11.0`
 - `Microsoft.Identity.Client`
 - `Microsoft.IdentityModel.Protocols.OpenIdConnect`
 - `Microsoft.NET.Test.Sdk`
+- `System.Security.Cryptography.Pkcs`
 - `xunit`
 - `xunit.runner.visualstudio`
 ---
