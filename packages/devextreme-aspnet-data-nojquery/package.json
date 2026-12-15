@@ -3,6 +3,11 @@
   "title": "DevExtreme.AspNet.Data",
   "version": "99.0.0",
   "description": "%meta_description%",
+  "keywords": [
+    "devextreme",
+    "devexpress",
+    "aspnetcore"
+  ],
   "homepage": "%meta_project_url%",
   "license": "MIT",
   "author": {
