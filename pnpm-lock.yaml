@@ -8,7 +8,7 @@ catalogs:
   peers:
     devextreme:
       specifier: '>=18.1.0'
-      version: 26.1.7
+      version: 26.2.3
     jquery:
       specifier: '>=1.10.0'
       version: 4.1.0
@@ -17,11 +17,11 @@ catalogs:
       specifier: 4.0.1
       version: 4.0.1
     devextreme:
-      specifier: 26.1.7
-      version: 26.1.7
+      specifier: 26.2.3
+      version: 26.2.3
     devextreme-dist:
-      specifier: 26.1.7
-      version: 26.1.7
+      specifier: 26.2.3
+      version: 26.2.3
     jquery:
       specifier: 4.1.0
       version: 4.1.0
@@ -41,7 +41,7 @@ importers:
         version: 4.0.1
       devextreme:
         specifier: catalog:tests
-        version: 26.1.7
+        version: 26.2.3
       devextreme-aspnet-data:
         specifier: workspace:*
         version: link:../packages/devextreme-aspnet-data
@@ -50,7 +50,7 @@ importers:
         version: link:../packages/devextreme-aspnet-data-nojquery
       devextreme-dist:
         specifier: catalog:tests
-        version: 26.1.7
+        version: 26.2.3
       jquery:
         specifier: catalog:tests
         version: 4.1.0
@@ -86,7 +86,7 @@ importers:
     dependencies:
       devextreme:
         specifier: catalog:peers
-        version: 26.1.7
+        version: 26.2.3
       jquery:
         specifier: catalog:peers
         version: 4.1.0
@@ -95,7 +95,7 @@ importers:
     dependencies:
       devextreme:
         specifier: catalog:peers
-        version: 26.1.7
+        version: 26.2.3
 
 packages:
 
@@ -154,10 +154,6 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  '@babel/runtime@7.29.17':
-    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
-    engines: {node: '>=6.9.0'}
-
   '@babel/template@7.29.17':
     resolution: {integrity: sha512-D4nOLKOzIBwn7/Z78h3UPEwzFObmPVTukBJ9+63BijgMVeLj6mQ77FJb6YCZ4QBo6VjAk/yj4QnpKusTcBy6vA==}
     engines: {node: '>=6.9.0'}
@@ -180,8 +176,8 @@ packages:
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
     engines: {node: '>=0.1.90'}
 
-  '@devexpress/utils@2.1.4':
-    resolution: {integrity: sha512-8s3iGkrQOMAkVnZWGFpoiJt4H7sIVxowxpMGQhiHgdbWg90LXXNj5GlIxO6wnZST17pVbXV0VpZA0lKv8Du+Bg==}
+  '@devexpress/utils@2.1.5':
+    resolution: {integrity: sha512-U02Q0b2EQzK0hEAgTNtbiFJjMRYxxin2Db6mDHKE7dIwJ6HouwlVtq5TiV2SdUkhAEdJhG4Ei/btT7LVOAhQUA==}
 
   '@discoveryjs/json-ext@1.1.0':
     resolution: {integrity: sha512-Xc3VhU02wqZ1HvHRJUwL09HkZSTvidqY5Ya0NXBSYOxAp+Ln9dcJr9fySI+CkONzP3PekQo9WdzCv0PGER/mOA==}
@@ -675,20 +671,20 @@ packages:
     resolution: {integrity: sha512-2sJGJTaXIIaR1w4iJSNoN0hnMY7Gpc/n8D4qSCJw8QqFWXf7cuAgnEHxBpweaVcPevC2l3KpjYCx3NypQQgaJg==}
     engines: {node: '>= 0.8', npm: 1.2.8000 || >= 1.4.16}
 
-  devexpress-diagram@2.2.31:
-    resolution: {integrity: sha512-SqMv6+Ak1RmUDhrzdKGguswAWxNfnT9re+fJuOP6igU1TVcAUZvwe13SuVsG/W9IUV3oKYCU9UvdNTwAFiGcdw==}
+  devexpress-diagram@2.2.33:
+    resolution: {integrity: sha512-14ucja93EC+9MxFimFO3DOgU1ZG7vWgWAuvjr/ujNQI4DwWmjN+q7wNjufmGmZc9mWGqQJm9RKwtdPs2Q2Pabw==}
 
-  devexpress-gantt@4.1.71:
-    resolution: {integrity: sha512-1tiZ6HFfS4pjOWPFrCcSuQedBOYur8UvKafzCn+AtlAJ+B4dzCuL3fnSxkc9wWV2JXowreItm13/v9OGuUQ1pA==}
+  devexpress-gantt@4.1.73:
+    resolution: {integrity: sha512-zshOqewR8EqAQHZH/i6G7rBAQsaapIns+M3OrMjze00hWEsAB4seu85XzdjLnmsCcLtOG8iSIY5xprnLB3lIlg==}
 
-  devextreme-dist@26.1.7:
-    resolution: {integrity: sha512-58pEyLdot8J1oWhHjrDRcmwsETV7aX8C4pq46lTWRGMAv/lOIoglmHKng6rgpBhodGybPvd677IUiJKjBZL6AA==}
+  devextreme-dist@26.2.3:
+    resolution: {integrity: sha512-fdo+cpV0NZmSlGa9p7nqpKb7lmqEHB941gDA44CUtG5UpDrj7f6EU9QQGbiRl8wY1+nmQDP++IG4uCYjRqQFfQ==}
 
-  devextreme-quill@1.7.10:
-    resolution: {integrity: sha512-AsbMuYAON87Xk77bY4wjjtniONrgQe/WV7LSFxdU58z+bBn0gCkH3hZOJorSwfotThcwRLb150oTJ2ABJcO6DQ==}
+  devextreme-quill@1.8.0:
+    resolution: {integrity: sha512-qdSVCjh2d5qEb8nCRzTerjhnfFuzrftnErsgsQzzLbJXaZpQgQfhyH3HC9YpAC3Pgc9HZsI0eEAOlDcGm4YSzw==}
 
-  devextreme@26.1.7:
-    resolution: {integrity: sha512-K7uJtUFR5k3jWN5yuYUZDzatk0H8e71d4DBhw64ACf3lI8+ymL60c8dJzNkyrFDzCZM3QBkfmHhq7mEnTpizmg==}
+  devextreme@26.2.3:
+    resolution: {integrity: sha512-8UGrezl8Sc2qYptU7wFwUZtlH4t7lk7PEaoWD6JM9sUZkkrItei16FlMkkZXA9CKtBg+9/G6FNR5NVuZLqgq3w==}
     hasBin: true
 
   di@0.0.1:
@@ -1814,8 +1810,6 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.17
 
-  '@babel/runtime@7.29.17': {}
-
   '@babel/template@7.29.17':
     dependencies:
       '@babel/code-frame': 7.29.17
@@ -1853,7 +1847,7 @@ snapshots:
 
   '@colors/colors@1.5.0': {}
 
-  '@devexpress/utils@2.1.4':
+  '@devexpress/utils@2.1.5':
     dependencies:
       tslib: 2.3.1
 
@@ -2314,19 +2308,19 @@ snapshots:
 
   destroy@1.2.0: {}
 
-  devexpress-diagram@2.2.31:
+  devexpress-diagram@2.2.33:
     dependencies:
-      '@devexpress/utils': 2.1.4
+      '@devexpress/utils': 2.1.5
       es6-object-assign: 1.1.0
 
-  devexpress-gantt@4.1.71:
+  devexpress-gantt@4.1.73:
     dependencies:
-      '@devexpress/utils': 2.1.4
+      '@devexpress/utils': 2.1.5
       tslib: 2.3.1
 
-  devextreme-dist@26.1.7: {}
+  devextreme-dist@26.2.3: {}
 
-  devextreme-quill@1.7.10:
+  devextreme-quill@1.8.0:
     dependencies:
       core-js: 3.51.0
       eventemitter3: 4.0.7
@@ -2335,13 +2329,12 @@ snapshots:
       parchment: 2.0.1
       quill-delta: 5.1.0
 
-  devextreme@26.1.7:
+  devextreme@26.2.3:
     dependencies:
-      '@babel/runtime': 7.29.17
       '@preact/signals-core': 1.14.5
-      devexpress-diagram: 2.2.31
-      devexpress-gantt: 4.1.71
-      devextreme-quill: 1.7.10
+      devexpress-diagram: 2.2.33
+      devexpress-gantt: 4.1.73
+      devextreme-quill: 1.8.0
       inferno: 8.2.3
       inferno-create-element: 8.2.3
       jszip: 3.10.2
