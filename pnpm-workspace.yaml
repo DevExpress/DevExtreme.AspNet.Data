@@ -15,7 +15,3 @@ catalogs:
     devextreme: 26.2.3
     devextreme-dist: 26.2.3
     jquery: 4.1.0
-
-minimumReleaseAgeExclude:
-  - devextreme-dist@26.2.3
-  - devextreme@26.2.3
