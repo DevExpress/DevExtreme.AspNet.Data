@@ -3,15 +3,12 @@
 const path = require("path");
 const DefinePlugin = require("webpack").DefinePlugin;
 
-module.exports = function(env) {
+function createConfig(filename, aspNetDataScript, cjs) {
     const definitions = {
-        ASPNET_DATA_SCRIPT: JSON.stringify(Boolean(env.NOJQUERY)
-            ? "devextreme-aspnet-data-nojquery"
-            : "devextreme-aspnet-data/js/dx.aspnet.data.js"
-        )
+        ASPNET_DATA_SCRIPT: JSON.stringify(aspNetDataScript)
     };
 
-    if(Boolean(env.CJS)) {
+    if(cjs) {
         definitions["define"] = false;
     }
 
@@ -20,7 +17,7 @@ module.exports = function(env) {
         entry: "./test.js",
         output: {
             path: __dirname,
-            filename: "test-bundle.js"
+            filename: filename
         },
         resolve: {
             // The linked packages resolve their peers (devextreme, jquery) from their own folders,
@@ -32,4 +29,10 @@ module.exports = function(env) {
         ],
         devtool: false
     }
-};
+}
+
+module.exports = [
+    createConfig("test-bundle.js", "devextreme-aspnet-data/js/dx.aspnet.data.js"),
+    createConfig("test-bundle-nojquery.js", "devextreme-aspnet-data-nojquery"),
+    createConfig("test-bundle-nojquery-cjs.js", "devextreme-aspnet-data-nojquery", true)
+];
