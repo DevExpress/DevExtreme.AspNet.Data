@@ -29,3 +29,11 @@ Can be used with:
 ## CI Builds
 
 We recommend that you use [release builds](https://github.com/DevExpress/DevExtreme.AspNet.Data/releases). However, you can also use [CI builds](docs/using-ci-builds.md) to get urgent bug fixes or to test unreleased functionality.
+
+## Software Bill of Materials (SBOM)
+
+[Download the SBOM file for this package](https://sbom.devexpress.com/npm/devextreme-aspnet-data/6.0.1)
+
+Refer to the following help topic for additional information: [Software Bill of Materials (SBOM) for DevExpress .NET assemblies/NuGet packages, JavaScript, VCL and other redistributable artifacts](https://www.devexpress.com/go/DevExpress_Security_SBOM.aspx).
+
+See Also: [Information Security](https://www.devexpress.com/support/information-security.xml) | [Security - What You Need to Know](https://docs.devexpress.com/GeneralInformation/403365/security/security)
