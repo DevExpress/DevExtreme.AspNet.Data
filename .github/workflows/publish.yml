@@ -55,6 +55,16 @@ jobs:
     - name: Set package versions
       run: node build/replace-meta "${{ github.run_number }}" "${{ github.ref }}" "${{ github.repository }}"
 
+    - name: Add SBOM link to devextreme-aspnet-data README
+      uses: DevExpress/github-actions/add-sbom-readme-links@release
+      with:
+        path: packages/devextreme-aspnet-data
+
+    - name: Add SBOM link to devextreme-aspnet-data-nojquery README
+      uses: DevExpress/github-actions/add-sbom-readme-links@release
+      with:
+        path: packages/devextreme-aspnet-data-nojquery
+
     # pnpm pack replaces the catalog: versions
     - name: Pack npm packages
       run: |
