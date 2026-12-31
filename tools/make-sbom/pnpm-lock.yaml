@@ -530,8 +530,8 @@ packages:
     resolution: {integrity: sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==}
     engines: {node: '>= 0.4'}
 
-  glob@14.0.7:
-    resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
+  glob@14.0.9:
+    resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
   gopd@1.2.0:
@@ -1050,7 +1050,7 @@ snapshots:
       ajv-formats: 3.0.1
       common-ancestor-path: 2.0.0
       edn-data: 1.2.2
-      glob: 14.0.7
+      glob: 14.0.9
       node-stream-zip: 1.16.0
       npm-package-arg: 14.0.0
       parse-conflict-json: 6.0.0
@@ -1180,7 +1180,7 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 5.0.0
       '@npmcli/package-json': 8.0.0
-      glob: 14.0.7
+      glob: 14.0.9
       minimatch: 11.0.10
 
   '@npmcli/name-from-folder@5.0.0': {}
@@ -1188,7 +1188,7 @@ snapshots:
   '@npmcli/package-json@8.0.0':
     dependencies:
       '@npmcli/git': 8.0.0
-      glob: 14.0.7
+      glob: 14.0.9
       hosted-git-info: 10.1.1
       json-parse-even-better-errors: 6.0.0
       proc-log: 7.0.0
@@ -1421,7 +1421,7 @@ snapshots:
       es-object-atoms: 1.1.2
     optional: true
 
-  glob@14.0.7:
+  glob@14.0.9:
     dependencies:
       minimatch: 11.0.10
       minipass: 7.1.3
